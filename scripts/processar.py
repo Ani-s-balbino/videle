@@ -9,7 +9,7 @@ Opções principais:
   --forcar-whisper       ignora legendas e transcreve localmente
   --sem-quadros          não extrai imagens (só fala)
   --manter-midia         não apaga o vídeo/áudio baixado ao final
-  --trabalho <pasta>     pasta de trabalho (padrão: pasta temporária acv-*)
+  --trabalho <pasta>     pasta de trabalho (padrão: pasta temporária videle-*)
 
 Saída: imprime o JSON de estado e grava <trabalho>/estado.json.
 Códigos de saída: 0 ok | 3 fonte bloqueada (fora do escopo) | 4 inacessível sem login | 5 falha.
@@ -71,7 +71,7 @@ def baixar_midia(url: str, pasta: Path, com_video: bool, estado: dict | None = N
 def processar(a: argparse.Namespace) -> tuple[int, dict]:
     trabalho = Path(a.trabalho) if a.trabalho else Path(tempfile.mkdtemp(prefix=PREFIXO_TEMP))
     trabalho.mkdir(parents=True, exist_ok=True)
-    (trabalho / MARCADOR).write_text("pasta de trabalho temporária da skill aprender-com-video\n",
+    (trabalho / MARCADOR).write_text("pasta de trabalho temporária da skill videle\n",
                                      encoding="utf-8")
     estado: dict = {"fonte": a.fonte, "modo": a.modo, "pasta_trabalho": str(trabalho),
                     "etapas": {}, "avisos": []}

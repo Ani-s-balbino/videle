@@ -4,7 +4,7 @@ Uso:
   python evals/ferramentas/verificar_publicacao.py                  verifica o repositório
   python evals/ferramentas/verificar_publicacao.py --manifesto      também grava SHA256SUMS
   python evals/ferramentas/verificar_publicacao.py --comparar <pasta>
-        confere se uma cópia instalada (ex.: ~/.claude/skills/aprender-com-video)
+        confere se uma cópia instalada (ex.: ~/.claude/skills/videle)
         é idêntica aos arquivos publicáveis do repositório
 
 Regra do projeto: o repositório público contém só código, instruções,
@@ -164,7 +164,7 @@ def verificar() -> tuple[list[str], list[str], list[Path]]:
             erros.append(f"{rel}: nome de arquivo sensível")
         if NOMES_DE_RESULTADO.match(p.name) and not rel.startswith(PASTAS_PERMITIDAS_PARA_MODELOS):
             erros.append(f"{rel}: parece um resultado real de processamento (transcrição/audiodescrição)")
-        if any(seg in rel for seg in ("Biblioteca-Audiovisual/", "/acv-", "user-data", "-workspace/")):
+        if any(seg in rel for seg in ("Biblioteca-Audiovisual/", "/videle-", "user-data", "-workspace/")):
             erros.append(f"{rel}: caminho de dados privados dentro do repositório")
         if p.stat().st_size > TAMANHO_MAXIMO:
             avisos.append(f"{rel}: arquivo grande ({p.stat().st_size // 1024} KB)")

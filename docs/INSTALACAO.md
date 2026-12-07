@@ -82,7 +82,7 @@ Essa instalação traz só o inglês. Para instalar o português, rode o instala
 python instalacao\instalar_portugues_ocr.py
 ```
 
-Ele baixa `por.traineddata` e `eng.traineddata` do repositório oficial [tesseract-ocr/tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast) (versão 4.1.0), confere o SHA-256 de cada arquivo e grava em `%LOCALAPPDATA%\aprender-com-video\tessdata`. Se o arquivo baixado não bater com o esperado, nada é gravado. Para só conferir o que está instalado, use `--verificar`.
+Ele baixa `por.traineddata` e `eng.traineddata` do repositório oficial [tesseract-ocr/tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast) (versão 4.1.0), confere o SHA-256 de cada arquivo e grava em `%LOCALAPPDATA%\videle\tessdata`. Se o arquivo baixado não bater com o esperado, nada é gravado. Para só conferir o que está instalado, use `--verificar`.
 
 Se preferir instalar à mão, baixe os dois arquivos do mesmo repositório e copie-os para essa pasta.
 
@@ -90,15 +90,15 @@ A skill usa essa pasta automaticamente. Não é preciso mexer na pasta de instal
 
 ### 6. A skill
 
-Baixe a skill do [repositório no GitHub](https://github.com/ani-s-balbino/aprender-com-video) direto para a pasta de skills do seu usuário (precisa do Git instalado):
+Baixe a skill do [repositório no GitHub](https://github.com/ani-s-balbino/videle) direto para a pasta de skills do seu usuário (precisa do Git instalado):
 
 ```powershell
-git clone https://github.com/ani-s-balbino/aprender-com-video "$env:USERPROFILE\.claude\skills\aprender-com-video"
+git clone https://github.com/ani-s-balbino/videle "$env:USERPROFILE\.claude\skills\videle"
 ```
 
-Sem o Git, use o botão "Code", opção "Download ZIP", na página do repositório; extraia e copie a pasta `aprender-com-video` para `%USERPROFILE%\.claude\skills\`.
+Sem o Git, use o botão "Code", opção "Download ZIP", na página do repositório; extraia e copie a pasta `videle` para `%USERPROFILE%\.claude\skills\`.
 
-Reinicie o Claude Code. Dentro dele, digite `/aprender-com-video` para ver se a skill aparece.
+Reinicie o Claude Code. Dentro dele, digite `/videle` para ver se a skill aparece.
 
 ### 7. Navegador para EAD (só se precisar)
 
@@ -163,8 +163,8 @@ tesseract --list-langs
 Em muitas distribuições é preferível usar um ambiente virtual, porque o sistema pode bloquear a instalação global:
 
 ```bash
-python3 -m venv ~/.venvs/aprender-com-video
-source ~/.venvs/aprender-com-video/bin/activate
+python3 -m venv ~/.venvs/videle
+source ~/.venvs/videle/bin/activate
 python -m pip install --upgrade yt-dlp faster-whisper Pillow
 ```
 
@@ -172,7 +172,7 @@ Os scripts da skill usam o Python que você mesmo chamar. Se instalar em um ambi
 
 ### 5. Português no Tesseract (se faltar)
 
-Se `tesseract --list-langs` não mostrar `por`, rode o instalador da skill, na pasta da skill. Ele grava os idiomas em `~/.local/share/aprender-com-video/tessdata`, conferindo o SHA-256:
+Se `tesseract --list-langs` não mostrar `por`, rode o instalador da skill, na pasta da skill. Ele grava os idiomas em `~/.local/share/videle/tessdata`, conferindo o SHA-256:
 
 ```bash
 python3 instalacao/instalar_portugues_ocr.py
@@ -182,7 +182,7 @@ python3 instalacao/instalar_portugues_ocr.py
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r aprender-com-video ~/.claude/skills/
+cp -r videle ~/.claude/skills/
 ```
 
 Reinicie o Claude Code.
@@ -223,7 +223,7 @@ As duas opções de telemetria mostradas na seção Alternativa: Chrome DevTools
 
 ## Verificação
 
-Na pasta da skill (`~/.claude/skills/aprender-com-video`), rode:
+Na pasta da skill (`~/.claude/skills/videle`), rode:
 
 ```powershell
 python scripts/verificar_ambiente.py
@@ -308,8 +308,8 @@ Veja "Como mudar a biblioteca" em [UTILIZACAO.md](UTILIZACAO.md).
 
 ## Desinstalar
 
-- Apague a pasta `~/.claude/skills/aprender-com-video/`.
+- Apague a pasta `~/.claude/skills/videle/`.
 - Remova o MCP de navegador: `claude mcp remove playwright`.
-- Apague a pasta de idiomas do Tesseract (`%LOCALAPPDATA%\aprender-com-video` no Windows, `~/.local/share/aprender-com-video` no macOS e no Linux).
+- Apague a pasta de idiomas do Tesseract (`%LOCALAPPDATA%\videle` no Windows, `~/.local/share/videle` no macOS e no Linux).
 - Apague o cache do modelo do Hugging Face, se quiser liberar espaço.
 - A biblioteca de documentos fica onde está. Apague-a se não precisar mais.

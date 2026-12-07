@@ -20,7 +20,9 @@ from comum import configurar_saida_utf8, executar, gravar_json, imprimir_json, l
 def pasta_tessdata_extra() -> Path:
     """Pasta do usuário onde idiomas extras podem ser colocados sem permissão de administrador."""
     base = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~/.local/share")
-    return Path(base) / "aprender-com-video" / "tessdata"
+    atual = Path(base) / "videle" / "tessdata"
+    antiga = Path(base) / "aprender-com-video" / "tessdata"  # nome usado até a versão 1.0.0
+    return antiga if antiga.is_dir() and not atual.is_dir() else atual
 
 
 def idiomas_disponiveis(tesseract: str) -> tuple[set[str], str | None]:

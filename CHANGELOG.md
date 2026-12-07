@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes deste projeto são registradas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.1.0] - 2026-12-07
+
+### Alterado
+
+- O projeto passou a se chamar **Videlê** (vídeo + ler): a skill lê e interpreta o audiovisual e transforma o conteúdo em informação acessível, organizada e consultável. O nome técnico da skill e do repositório é `videle`, e o comando é `/videle`.
+- A variável da biblioteca passou a ser `VIDELE_BIBLIOTECA`. O nome antigo, `APRENDER_COM_VIDEO_BIBLIOTECA`, continua aceito.
+- A pasta de idiomas do OCR passou a ser `videle/tessdata`. A pasta antiga continua sendo lida se for a única existente.
+- As pastas temporárias agora começam com `videle-`.
+
 ## [1.0.0] - 2026-12-07
 
 Primeira versão pública.

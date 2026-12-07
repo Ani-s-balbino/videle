@@ -1,4 +1,4 @@
-# Testes e avaliações da skill aprender-com-video
+# Testes e avaliações da skill videle
 
 Esta pasta guarda tudo o que serve para testar a skill antes de publicar ou de instalar uma versão nova. Nada aqui é usado quando a skill está em uso normal.
 
@@ -39,7 +39,7 @@ O verificador procura arquivos de mídia, transcrições e resultados reais, cam
 Para conferir se a cópia instalada é idêntica ao repositório:
 
 ```powershell
-python evals/ferramentas/verificar_publicacao.py --comparar "$env:USERPROFILE\.claude\skills\aprender-com-video"
+python evals/ferramentas/verificar_publicacao.py --comparar "$env:USERPROFILE\.claude\skills\videle"
 ```
 
 Para gerar um manifesto de integridade (`SHA256SUMS`):

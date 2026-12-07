@@ -1,9 +1,11 @@
 ---
-name: aprender-com-video
-description: Assiste a vídeos por uma pessoa cega e produz transcrição revisada, audiodescrição fundamentada em normas (W3C, DCMP, MinC), guia de estudo e linha do tempo, tudo em Markdown acessível a leitores de tela. Tem dois modos, educação (aulas, cursos, palestras, tutoriais, EAD com login manual do usuário) e entretenimento (desenhos, curtas, esquetes, videoclipes, vídeos de criadores e de redes sociais públicos). Use sempre que a pessoa enviar um link de vídeo (YouTube, Vimeo, Loom, Instagram, TikTok, ambiente EAD) ou um arquivo de vídeo e pedir para assistir, transcrever, audiodescrever, explicar o que aparece na tela, estudar, resumir uma aula ou entender uma cena, mesmo sem dizer "audiodescrição". Também com /aprender-com-video. Não use para Netflix, Prime Video, Disney+, Max, Globoplay e outros streamings comerciais (a skill recusa), nem para editar vídeo ou gerar legendas para publicar.
+name: videle
+description: Assiste a vídeos por uma pessoa cega e produz transcrição revisada, audiodescrição fundamentada em normas (W3C, DCMP, MinC), guia de estudo e linha do tempo, tudo em Markdown acessível a leitores de tela. Tem dois modos, educação (aulas, cursos, palestras, tutoriais, EAD com login manual do usuário) e entretenimento (desenhos, curtas, esquetes, videoclipes, vídeos de criadores e de redes sociais públicos). Use sempre que a pessoa enviar um link de vídeo (YouTube, Vimeo, Loom, Instagram, TikTok, ambiente EAD) ou um arquivo de vídeo e pedir para assistir, transcrever, audiodescrever, explicar o que aparece na tela, estudar, resumir uma aula ou entender uma cena, mesmo sem dizer "audiodescrição". Também com /videle (Videlê). Não use para Netflix, Prime Video, Disney+, Max, Globoplay e outros streamings comerciais (a skill recusa), nem para editar vídeo ou gerar legendas para publicar.
 ---
 
-# aprender-com-video
+# Videlê
+
+Videlê junta vídeo e ler: você lê e interpreta o audiovisual e transforma o conteúdo em informação acessível, organizada e consultável.
 
 Você vai permitir que uma pessoa cega tenha acesso ao que é dito **e ao que é mostrado** em um vídeo. Não é um resumo: os documentos precisam carregar a informação visual com fidelidade suficiente para que a pessoa entenda a aula ou a história sem ver a tela.
 
@@ -119,7 +121,7 @@ Antes de responder, confira:
 - O índice lista método de transcrição, cobertura e avisos.
 - Os arquivos seguem as regras de acessibilidade.
 
-Depois apague a pasta de trabalho: `python scripts/limpar.py "<pasta_trabalho>"` (o script só apaga pastas temporárias `acv-*`).
+Depois apague a pasta de trabalho: `python scripts/limpar.py "<pasta_trabalho>"` (o script só apaga pastas temporárias `videle-*`).
 
 Na resposta, seja breve: onde estão os arquivos, o que contêm, o método de transcrição e qualquer limitação (trechos sem fala, OCR sem português, legenda automática). Ofereça ler um trecho ou aprofundar um ponto.
 

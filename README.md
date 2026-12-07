@@ -1,8 +1,10 @@
-# aprender-com-video — Personal Audiovisual Accessibility Skill
+# Videlê — Personal Audiovisual Accessibility Skill
 
 Assistive video understanding, transcription, audio description and learning workflows for Claude Code.
 
-- Versão: 1.0.0
+**Videlê** junta vídeo e ler: a skill lê e interpreta o audiovisual e transforma o conteúdo em informação acessível, organizada e consultável. Pronuncia-se "vi-de-lê". No Claude Code, o nome técnico é `videle`, sem acento, e o comando é `/videle`.
+
+- Versão: 1.1.0
 - Distribuição: código aberto (licença MIT), instalação voluntária
 - Execução: local-first (veja a seção Local-first não é offline)
 - Idioma da skill e dos documentos: português do Brasil
@@ -115,8 +117,8 @@ winget install --id UB-Mannheim.TesseractOCR -e
 python -m pip install --upgrade yt-dlp faster-whisper Pillow
 ```
 
-5. Opcional, para o OCR em português: baixe `por.traineddata` do repositório [tesseract-ocr/tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast) e coloque em `%LOCALAPPDATA%\aprender-com-video\tessdata`. A skill usa essa pasta automaticamente.
-6. Copie a pasta `aprender-com-video` para `%USERPROFILE%\.claude\skills\aprender-com-video\` e reinicie o Claude Code.
+5. Opcional, para o OCR em português: rode `python instalacao\instalar_portugues_ocr.py` na pasta da skill. Ele baixa o idioma do repositório oficial do Tesseract, confere o SHA-256 e grava em `%LOCALAPPDATA%\videle\tessdata`.
+6. Baixe a skill para `%USERPROFILE%\.claude\skills\videle\` (por exemplo, com `git clone https://github.com/ani-s-balbino/videle "%USERPROFILE%\.claude\skills\videle"`) e reinicie o Claude Code.
 
 ### macOS e Linux
 
@@ -137,12 +139,12 @@ sudo apt install ffmpeg tesseract-ocr tesseract-ocr-por
 python3 -m pip install --upgrade yt-dlp faster-whisper Pillow
 ```
 
-5. Se o Tesseract não tiver o português, coloque `por.traineddata` (de [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast)) em `~/.local/share/aprender-com-video/tessdata`.
-6. Copie a pasta para `~/.claude/skills/aprender-com-video/` e reinicie o Claude Code:
+5. Se o Tesseract não tiver o português, rode `python3 instalacao/instalar_portugues_ocr.py` na pasta da skill.
+6. Copie a pasta para `~/.claude/skills/videle/` e reinicie o Claude Code:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r aprender-com-video ~/.claude/skills/
+cp -r videle ~/.claude/skills/
 ```
 
 ### Navegador para EAD com login (só se precisar)
@@ -178,7 +180,7 @@ No macOS e no Linux, use `python3`. O resultado é um JSON. O campo `pronto` dev
 Digite o comando seguido do link ou do arquivo:
 
 ```text
-/aprender-com-video https://www.youtube.com/watch?v=EXEMPLO
+/videle https://www.youtube.com/watch?v=EXEMPLO
 ```
 
 ### Por linguagem natural
@@ -202,13 +204,13 @@ Mais exemplos e opções em [docs/UTILIZACAO.md](docs/UTILIZACAO.md).
 
 Há dois níveis.
 
-1. Desligar só a invocação automática. Em `SKILL.md`, no cabeçalho (frontmatter), acrescente a linha do bloco YAML da seção Desativação. O Claude deixa de usar a skill por conta própria, mas `/aprender-com-video` continua funcionando.
+1. Desligar só a invocação automática. Em `SKILL.md`, no cabeçalho (frontmatter), acrescente a linha do bloco YAML da seção Desativação. O Claude deixa de usar a skill por conta própria, mas `/videle` continua funcionando.
 
 ```yaml
 disable-model-invocation: true
 ```
 
-2. Remover a skill. Apague a pasta `~/.claude/skills/aprender-com-video/` e reinicie o Claude Code. Os documentos já gerados ficam na biblioteca, que é outra pasta.
+2. Remover a skill. Apague a pasta `~/.claude/skills/videle/` e reinicie o Claude Code. Os documentos já gerados ficam na biblioteca, que é outra pasta.
 
 Se a skill for distribuída como plugin no futuro, haverá também a opção de desativar o plugin pelo gerenciador do Claude Code. Isso ainda não existe.
 
@@ -240,7 +242,7 @@ Regra permanente do projeto: o que é distribuído e o que é seu ficam em lugar
 | Onde | O que contém | Quem tem acesso |
 |---|---|---|
 | Repositório público (GitHub) | SKILL.md, README.md, SECURITY.md, PRIVACY.md, LICENSE, references/, scripts/, assets/modelos/, docs/, evals/ (só dados sintéticos) | Qualquer pessoa |
-| Seu computador | A cópia instalada em `~/.claude/skills/aprender-com-video/`, a Biblioteca-Audiovisual/, transcrições, audiodescrições, materiais acadêmicos e arquivos temporários | Só você (e os serviços que você usar, conforme a seção Local-first não é offline) |
+| Seu computador | A cópia instalada em `~/.claude/skills/videle/`, a Biblioteca-Audiovisual/, transcrições, audiodescrições, materiais acadêmicos e arquivos temporários | Só você (e os serviços que você usar, conforme a seção Local-first não é offline) |
 
 A skill nunca grava resultados na pasta da skill nem no repositório; o script da biblioteca recusa pastas dentro de um repositório git. Antes de publicar uma alteração, quem mantém o projeto roda `python evals/ferramentas/verificar_publicacao.py`, que procura mídia, transcrições reais, segredos, e-mails e caminhos pessoais.
 
@@ -285,13 +287,13 @@ Veja também [SECURITY.md](SECURITY.md) e [PRIVACY.md](PRIVACY.md).
 | Código de saída 4 | O vídeo não abre sem login. No modo educação, use o fluxo de navegador. No entretenimento, a skill para |
 | Primeira transcrição muito demorada | O modelo está sendo baixado e a transcrição roda na CPU. Veja [docs/LIMITACOES.md](docs/LIMITACOES.md) |
 | OCR com acentos errados | O Tesseract está sem português. Instale `por.traineddata` |
-| Aviso de biblioteca na nuvem | A pasta Documentos está no OneDrive. Defina `APRENDER_COM_VIDEO_BIBLIOTECA` para outra pasta |
-| A skill não aparece | Confira se a pasta está em `~/.claude/skills/aprender-com-video/` e reinicie o Claude Code |
+| Aviso de biblioteca na nuvem | A pasta Documentos está no OneDrive. Defina `VIDELE_BIBLIOTECA` para outra pasta |
+| A skill não aparece | Confira se a pasta está em `~/.claude/skills/videle/` e reinicie o Claude Code |
 
 ## Estrutura do repositório
 
 ```text
-aprender-com-video/
+videle/
   README.md                 este guia
   SECURITY.md               segurança e relato de vulnerabilidades
   PRIVACY.md                dados, serviços e armazenamento
@@ -325,4 +327,4 @@ Licença MIT. O texto completo está no arquivo [LICENSE](LICENSE). A licença c
 
 ## Repositório
 
-O código está no [repositório aprender-com-video no GitHub](https://github.com/ani-s-balbino/aprender-com-video). Problemas e sugestões podem ser enviados pela aba de issues do repositório. Falhas de segurança seguem as instruções do [SECURITY.md](SECURITY.md).
+O código está no [repositório videle no GitHub](https://github.com/ani-s-balbino/videle). Problemas e sugestões podem ser enviados pela aba de issues do repositório. Falhas de segurança seguem as instruções do [SECURITY.md](SECURITY.md).

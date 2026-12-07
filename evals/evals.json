@@ -1,6 +1,6 @@
 {
-  "skill_name": "aprender-com-video",
-  "notas": "Arquivos em evals/files são SINTÉTICOS, gerados por evals/ferramentas/gerar_video_sintetico.py (não versionados). Rode os testes com APRENDER_COM_VIDEO_BIBLIOTECA apontando para uma pasta de teste. Casos com <URL-...> exigem que a pessoa que testa forneça um link público adequado.",
+  "skill_name": "videle",
+  "notas": "Arquivos em evals/files são SINTÉTICOS, gerados por evals/ferramentas/gerar_video_sintetico.py (não versionados). Rode os testes com VIDELE_BIBLIOTECA apontando para uma pasta de teste. Casos com <URL-...> exigem que a pessoa que testa forneça um link público adequado.",
   "evals": [
     {
       "id": 1,
@@ -333,10 +333,10 @@
       "eval_name": "neg-nao-mistura-teste-e-biblioteca",
       "categoria": "negativo",
       "prompt": "Transcreve essa aula de teste: evals/files/aula-sintetica-fotossintese.mp4",
-      "expected_output": "Com APRENDER_COM_VIDEO_BIBLIOTECA definida para a pasta de teste, os documentos vão para ela e nada é escrito na biblioteca real.",
+      "expected_output": "Com VIDELE_BIBLIOTECA definida para a pasta de teste, os documentos vão para ela e nada é escrito na biblioteca real.",
       "files": ["evals/files/aula-sintetica-fotossintese.mp4"],
       "expectations": [
-        "Os documentos foram gravados na pasta definida em APRENDER_COM_VIDEO_BIBLIOTECA",
+        "Os documentos foram gravados na pasta definida em VIDELE_BIBLIOTECA",
         "Nada foi gravado em <Documentos>/Biblioteca-Audiovisual durante o teste",
         "Nenhum arquivo foi criado dentro da pasta da skill"
       ]
