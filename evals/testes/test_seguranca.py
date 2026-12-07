@@ -235,7 +235,14 @@ class TestLimpeza(unittest.TestCase):
             self.assertTrue(Path(d).exists())
 
     def test_recusa_pasta_fora_do_temp(self):
+        # Simula uma pasta temporária do sistema em outro lugar, para que o teste não
+        # dependa de onde o repositório foi clonado.
+        falso_temp = Path(tempfile.mkdtemp(prefix="temp-falso-"))
         alvo = RAIZ / "acv-nao-apagar"
+        self.addCleanup(lambda: falso_temp.rmdir())
+        patcher = mock.patch("tempfile.gettempdir", return_value=str(falso_temp))
+        patcher.start()
+        self.addCleanup(patcher.stop)
         alvo.mkdir(exist_ok=True)
         (alvo / comum.MARCADOR).write_text("x", encoding="utf-8")
         try:
