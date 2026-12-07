@@ -1,4 +1,4 @@
-"""Funções compartilhadas pelos scripts da skill aprender-com-video.
+"""Funções compartilhadas pelos scripts da skill videle.
 
 Somente biblioteca padrão. Nenhuma função aqui acessa a rede.
 """
@@ -15,8 +15,8 @@ from pathlib import Path
 
 PASTA_SCRIPTS = Path(__file__).resolve().parent
 PASTA_SKILL = PASTA_SCRIPTS.parent
-PREFIXO_TEMP = "acv-"
-MARCADOR = ".aprender-com-video"  # prova de que a pasta foi criada pela skill
+PREFIXO_TEMP = "videle-"
+MARCADOR = ".videle"  # prova de que a pasta foi criada pela skill
 
 # Locais onde o Tesseract costuma ficar quando não está no PATH.
 _TESSERACT_CANDIDATOS = [

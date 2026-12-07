@@ -8,7 +8,7 @@ Uso:
                        [--trabalho <pasta-acv>]
 
 Raiz padrão: <Documentos>/Biblioteca-Audiovisual. Para mudar (ou isolar testes),
-defina a variável de ambiente APRENDER_COM_VIDEO_BIBLIOTECA.
+defina a variável de ambiente VIDELE_BIBLIOTECA.
 
 "preparar" cria a pasta de destino e copia só as fontes textuais
 (transcricao-bruta.md e legenda-original.vtt). Nunca copia vídeo, áudio ou quadros.
@@ -61,14 +61,15 @@ def pasta_documentos() -> Path:
 
 
 def raiz() -> dict:
-    personalizada = os.environ.get("APRENDER_COM_VIDEO_BIBLIOTECA")
+    # APRENDER_COM_VIDEO_BIBLIOTECA é o nome antigo da variável (até a versão 1.0.0).
+    personalizada = os.environ.get("VIDELE_BIBLIOTECA") or os.environ.get("APRENDER_COM_VIDEO_BIBLIOTECA")
     caminho = Path(personalizada) if personalizada else pasta_documentos() / "Biblioteca-Audiovisual"
     caminho = caminho.expanduser().resolve()
     avisos = []
     if any(s in str(caminho).lower() for s in SINCRONIZADAS):
         avisos.append("A biblioteca fica numa pasta sincronizada com a nuvem (por exemplo, OneDrive). "
                       "Transcrições de aulas privadas serão copiadas para esse serviço. Para evitar, "
-                      "defina APRENDER_COM_VIDEO_BIBLIOTECA para uma pasta não sincronizada.")
+                      "defina VIDELE_BIBLIOTECA para uma pasta não sincronizada.")
     if esta_dentro(caminho, PASTA_SKILL):
         raise SystemExit("A biblioteca não pode ficar dentro da pasta da skill.")
     for pai in [caminho, *caminho.parents]:

@@ -1,6 +1,6 @@
 # Política de segurança
 
-Este documento explica o que a skill `aprender-com-video` faz do ponto de vista de segurança, que cuidados você deve ter e como relatar uma vulnerabilidade. Para dados pessoais e serviços de terceiros, veja [PRIVACY.md](PRIVACY.md).
+Este documento explica o que a skill `videle` faz do ponto de vista de segurança, que cuidados você deve ter e como relatar uma vulnerabilidade. Para dados pessoais e serviços de terceiros, veja [PRIVACY.md](PRIVACY.md).
 
 ## Escopo
 

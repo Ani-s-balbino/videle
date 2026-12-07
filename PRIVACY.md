@@ -1,6 +1,6 @@
 # Privacidade
 
-Este documento diz onde os seus dados são processados e guardados pela skill `aprender-com-video`, quais serviços entram em contato com a internet e o que fica no seu computador. Ele descreve o que os scripts fazem hoje. Não é uma promessa de privacidade absoluta.
+Este documento diz onde os seus dados são processados e guardados pela skill `videle`, quais serviços entram em contato com a internet e o que fica no seu computador. Ele descreve o que os scripts fazem hoje. Não é uma promessa de privacidade absoluta.
 
 Resumo: a skill processa vídeo, áudio e imagens no seu computador (local-first), mas não é offline. Algumas ferramentas se conectam à internet, e tudo o que o Claude lê vai ao provedor do modelo.
 
@@ -14,10 +14,10 @@ A exceção é o que o Claude lê. Veja o ponto 5.
 
 | O quê | Onde | Por quanto tempo |
 |---|---|---|
-| Pasta de trabalho (metadados, legenda, transcrição, quadros, mosaicos, OCR, análise) | Pasta temporária do sistema, em `acv-*` | Até ser apagada com `limpar.py` |
+| Pasta de trabalho (metadados, legenda, transcrição, quadros, mosaicos, OCR, análise) | Pasta temporária do sistema, em `videle-*` | Até ser apagada com `limpar.py` |
 | Vídeo ou áudio baixado | Dentro da pasta de trabalho | Apagado ao fim do processamento, salvo se você pedir `--manter-midia` |
 | Arquivo de vídeo seu, indicado por caminho | Onde já estava | A skill nunca o apaga |
-| Documentos finais, transcrição bruta e legenda original | Biblioteca Audiovisual, em `Documentos/Biblioteca-Audiovisual` por padrão, ou na pasta indicada por `APRENDER_COM_VIDEO_BIBLIOTECA` | Até você apagar |
+| Documentos finais, transcrição bruta e legenda original | Biblioteca Audiovisual, em `Documentos/Biblioteca-Audiovisual` por padrão, ou na pasta indicada por `VIDELE_BIBLIOTECA` | Até você apagar |
 | Modelo do faster-whisper | Cache do Hugging Face no seu usuário | Até você apagar |
 | Sessão de login do navegador (EAD) | Perfil do servidor MCP de navegador | Até você apagar o perfil |
 
@@ -69,15 +69,15 @@ Não existe. A skill não tem servidor, banco de dados remoto nem envio automát
 
 ## 8. Arquivos temporários
 
-- A pasta de trabalho é criada no diretório temporário do sistema, com nome começando por `acv-`.
+- A pasta de trabalho é criada no diretório temporário do sistema, com nome começando por `videle-`.
 - A mídia baixada é apagada ao fim do processamento. Com `--manter-midia`, ela fica.
 - Os quadros, a transcrição e os arquivos de análise ficam na pasta de trabalho até o Claude rodar `limpar.py`. Se a conversa for interrompida antes, a pasta continua no disco. Você pode apagá-la à mão.
-- `limpar.py` só apaga pastas `acv-*` dentro da pasta temporária do sistema, e nunca toca na biblioteca.
+- `limpar.py` só apaga pastas `videle-*` dentro da pasta temporária do sistema, e nunca toca na biblioteca.
 - Para ver onde fica a pasta temporária, rode `python -c "import tempfile; print(tempfile.gettempdir())"`.
 
 ## 9. Limitações e riscos que sobram
 
-- OneDrive e outras nuvens. No Windows, a pasta Documentos pode estar sincronizada com o OneDrive. Nesse caso as transcrições e os documentos da biblioteca vão para a nuvem. O script `biblioteca.py` avisa quando reconhece OneDrive, Dropbox, Google Drive, iCloud, MEGA, pCloud ou Box Sync no caminho. Para evitar, defina `APRENDER_COM_VIDEO_BIBLIOTECA` para uma pasta não sincronizada.
+- OneDrive e outras nuvens. No Windows, a pasta Documentos pode estar sincronizada com o OneDrive. Nesse caso as transcrições e os documentos da biblioteca vão para a nuvem. O script `biblioteca.py` avisa quando reconhece OneDrive, Dropbox, Google Drive, iCloud, MEGA, pCloud ou Box Sync no caminho. Para evitar, defina `VIDELE_BIBLIOTECA` para uma pasta não sincronizada.
 - Logs do Claude Code. O Claude Code guarda o histórico das conversas no seu computador, e esse histórico pode conter transcrições, trechos de páginas e caminhos de arquivos. Apague as conversas se não quiser mantê-las.
 - Cache do modelo. O modelo do Whisper fica no cache do Hugging Face até você apagá-lo. Ele não contém seus dados.
 - Perfil do navegador. O Playwright MCP usa um perfil persistente que guarda a sessão de login e cookies no disco. Quem tiver acesso à sua conta de usuário no computador pode ter acesso a essa sessão. Saia da conta da plataforma ao terminar e apague o perfil se não for mais usá-lo.

@@ -1,4 +1,4 @@
-# Dependências Python da skill aprender-com-video.
+# Dependências Python da skill videle.
 # Versões com que a skill foi testada (dezembro de 2026). Versões mais novas
 # devem funcionar; o yt-dlp, em especial, precisa ser atualizado com frequência
 # porque as plataformas mudam.

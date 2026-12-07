@@ -1,4 +1,4 @@
-# Referências de audiodescrição da skill aprender-com-video
+# Referências de audiodescrição da skill videle
 
 Este documento registra de onde vêm as regras de audiodescrição (AD) da skill, como cada fonte foi lida e quais decisões foram tomadas quando as fontes divergem. Serve a quem mantém ou audita a skill. O manual que o Claude usa na hora de escrever está em `PADROES-DE-AUDIODESCRICAO.md`.
 

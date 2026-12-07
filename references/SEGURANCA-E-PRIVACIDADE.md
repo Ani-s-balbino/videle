@@ -13,7 +13,7 @@ Mostre este aviso, em linguagem simples, antes de processar uma aula privada, ma
 > Se o material for confidencial ou você não tiver certeza de que pode usá-lo assim, é melhor não continuar.
 > Posso seguir?
 
-Se a biblioteca estiver numa pasta sincronizada com a nuvem (o `biblioteca.py` avisa), repita esse ponto e ofereça a variável `APRENDER_COM_VIDEO_BIBLIOTECA` para mudar o local.
+Se a biblioteca estiver numa pasta sincronizada com a nuvem (o `biblioteca.py` avisa), repita esse ponto e ofereça a variável `VIDELE_BIBLIOTECA` para mudar o local.
 
 Não é preciso avisar para vídeos claramente públicos (YouTube, por exemplo). Se tiver dúvida, avise.
 
@@ -29,14 +29,14 @@ Confira esta lista antes de gravar qualquer arquivo e antes de qualquer `git add
 - Transcrições, quadros, mosaicos, capturas de tela e documentos de aulas privadas.
 - Nomes de alunos, matrículas, e-mails, telefones e outros dados pessoais vistos em páginas de cursos.
 - Vídeos e áudios baixados.
-- O conteúdo da pasta de trabalho temporária `acv-*`.
+- O conteúdo da pasta de trabalho temporária `videle-*`.
 
 Onde cada coisa pode ficar:
 
 | Conteúdo | Lugar permitido |
 |---|---|
 | Documentos finais e fontes textuais | Biblioteca Audiovisual, fora da pasta da skill e de qualquer repositório |
-| Material intermediário | Pasta temporária `acv-*`, apagada com `limpar.py` |
+| Material intermediário | Pasta temporária `videle-*`, apagada com `limpar.py` |
 | Credenciais | Em nenhum arquivo. A pessoa as digita no navegador |
 
 Ao relatar erros ou pedir ajuda, remova ou substitua nomes, links privados e trechos de aula.

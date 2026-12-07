@@ -1,4 +1,4 @@
-# Arquitetura da skill aprender-com-video
+# Arquitetura da skill videle
 
 Este documento descreve como os scripts se encaixam, que arquivos eles produzem e quais parâmetros podem ser ajustados. A fonte da verdade é o código em `scripts/`. Se este texto e o código divergirem, vale o código.
 
@@ -16,7 +16,7 @@ Este documento descreve como os scripts se encaixam, que arquivos eles produzem 
 | `linha_do_tempo.py` | Junta fala, quadros e OCR. Gera os segmentos de análise e a transcrição bruta | Não |
 | `processar.py` | Orquestrador do fluxo completo | Via `legendas.py` e yt-dlp |
 | `biblioteca.py` | Escolhe a pasta de destino na Biblioteca Audiovisual e copia as fontes textuais | Não |
-| `limpar.py` | Apaga a pasta de trabalho temporária (`acv-*`) | Não |
+| `limpar.py` | Apaga a pasta de trabalho temporária (`videle-*`) | Não |
 | `verificar_ambiente.py` | Confere as dependências. Não instala nada | Não |
 
 O yt-dlp é chamado sempre como `python -m yt_dlp --ignore-config --no-playlist --no-warnings`. Os scripts nunca passam `--cookies`, `--cookies-from-browser`, `--username` ou `--password`.
@@ -65,7 +65,7 @@ Em palavras: a ordem de preferência para o texto da fala é legenda oficial, le
 
 ## Pasta de trabalho
 
-A pasta fica no diretório temporário do sistema, com nome `acv-` seguido de caracteres aleatórios. Conteúdo:
+A pasta fica no diretório temporário do sistema, com nome `videle-` seguido de caracteres aleatórios. Conteúdo:
 
 | Caminho | O que é |
 |---|---|
@@ -140,7 +140,7 @@ As constantes estão no topo de `transcrever.py`.
 | Idiomas pedidos | `por+eng` (`--idiomas-ocr`). Usa só os que estiverem instalados; se nenhum, tenta `eng` |
 | Modo de segmentação | `--psm 3` |
 | Filtro de ruído | Descarta linhas com menos de 3 caracteres alfanuméricos; só guarda o texto com 4 caracteres ou mais |
-| Pasta extra de idiomas | `%LOCALAPPDATA%\aprender-com-video\tessdata` (Windows) ou `~/.local/share/aprender-com-video/tessdata`. Se tiver arquivos `.traineddata`, é a única pasta usada |
+| Pasta extra de idiomas | `%LOCALAPPDATA%\videle\tessdata` (Windows) ou `~/.local/share/videle/tessdata`. Se tiver arquivos `.traineddata`, é a única pasta usada |
 
 ### Linha do tempo e segmentos
 
@@ -158,9 +158,9 @@ Três lugares diferentes, de propósito:
 | Lugar | O que fica | Contém dados pessoais? |
 |---|---|---|
 | Repositório (fonte pública) | Código, documentação, modelos | Não. Nunca |
-| Instalação (`~/.claude/skills/aprender-com-video/`) | Cópia da skill para uso | Não |
-| Biblioteca Audiovisual (`Documentos/Biblioteca-Audiovisual` ou `APRENDER_COM_VIDEO_BIBLIOTECA`) | Documentos gerados e fontes textuais | Pode conter. É sua |
-| Pasta de trabalho (temporária `acv-*`) | Material intermediário | Pode conter. É apagada ao fim |
+| Instalação (`~/.claude/skills/videle/`) | Cópia da skill para uso | Não |
+| Biblioteca Audiovisual (`Documentos/Biblioteca-Audiovisual` ou `VIDELE_BIBLIOTECA`) | Documentos gerados e fontes textuais | Pode conter. É sua |
+| Pasta de trabalho (temporária `videle-*`) | Material intermediário | Pode conter. É apagada ao fim |
 
 O `biblioteca.py` recusa criar a biblioteca dentro da pasta da skill ou dentro de qualquer pasta que tenha um repositório Git acima. Isso evita publicar aulas privadas por engano.
 

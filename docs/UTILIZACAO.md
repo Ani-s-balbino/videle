@@ -9,7 +9,7 @@ Você pode usar o comando ou escrever em linguagem natural. Em ambos os casos, o
 ### Com o comando
 
 ```text
-/aprender-com-video https://www.youtube.com/watch?v=EXEMPLO
+/videle https://www.youtube.com/watch?v=EXEMPLO
 ```
 
 ### Em linguagem natural: educação
@@ -115,7 +115,7 @@ python scripts/processar.py "<link-ou-arquivo>" --modo educacao --idioma pt
 | `--max-quadros 200` | Teto de quadros-chave | Reduzir custo ou aumentar detalhe |
 | `--idiomas-ocr por+eng` | Idiomas do OCR | Material em outro idioma |
 | `--minutos-por-segmento 10` | Tamanho dos segmentos de análise | Segmentos menores para vídeos densos |
-| `--trabalho <pasta>` | Pasta de trabalho própria | Depuração. Por padrão é uma pasta temporária `acv-*` |
+| `--trabalho <pasta>` | Pasta de trabalho própria | Depuração. Por padrão é uma pasta temporária `videle-*` |
 
 O script imprime um JSON com `pasta_trabalho`, `etapas`, `avisos` e `resumo`. O código de saída diz o que ocorreu:
 
@@ -138,18 +138,18 @@ O Claude usará `--manter-midia`. O arquivo fica na pasta de trabalho temporári
 
 ## Como mudar a biblioteca
 
-Defina a variável de ambiente `APRENDER_COM_VIDEO_BIBLIOTECA` com o caminho da pasta que você quer.
+Defina a variável de ambiente `VIDELE_BIBLIOTECA` com o caminho da pasta que você quer.
 
 Windows, só para o usuário atual (vale para novos terminais):
 
 ```powershell
-setx APRENDER_COM_VIDEO_BIBLIOTECA "D:\Estudos\Biblioteca-Audiovisual"
+setx VIDELE_BIBLIOTECA "D:\Estudos\Biblioteca-Audiovisual"
 ```
 
 macOS e Linux, no arquivo do seu terminal (`~/.zshrc` ou `~/.bashrc`):
 
 ```bash
-export APRENDER_COM_VIDEO_BIBLIOTECA="$HOME/Estudos/Biblioteca-Audiovisual"
+export VIDELE_BIBLIOTECA="$HOME/Estudos/Biblioteca-Audiovisual"
 ```
 
 Feche e abra o terminal e o Claude Code. Confira com `python scripts/biblioteca.py raiz`.

@@ -1,6 +1,6 @@
-# Integrações e ferramentas da skill aprender-com-video
+# Integrações e ferramentas da skill videle
 
-Este documento registra de onde vieram as ideias da skill `aprender-com-video`, quais projetos e ferramentas foram adotados ou descartados, e por quê. A skill torna vídeos acessíveis a pessoas cegas (transcrição, audiodescrição em texto, guias de estudo), com modos educação e entretenimento, funcionando primeiro no computador da pessoa (local-first) e sem APIs externas por padrão.
+Este documento registra de onde vieram as ideias da skill `videle`, quais projetos e ferramentas foram adotados ou descartados, e por quê. A skill torna vídeos acessíveis a pessoas cegas (transcrição, audiodescrição em texto, guias de estudo), com modos educação e entretenimento, funcionando primeiro no computador da pessoa (local-first) e sem APIs externas por padrão.
 
 Data da auditoria que fundamenta este texto: 07/12/2026. A auditoria foi feita por leitura (repositórios via `gh api`, documentação oficial dos servidores MCP). Nenhum código dos projetos de referência foi clonado ou executado.
 

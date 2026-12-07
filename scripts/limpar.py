@@ -2,7 +2,7 @@
 
 Uso: python limpar.py <pasta-de-trabalho>
 
-Por segurança, só apaga pastas cujo nome começa com "acv-" e que estejam
+Por segurança, só apaga pastas cujo nome começa com "videle-" e que estejam
 dentro da pasta temporária do sistema. Nunca toca na biblioteca.
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ from comum import MARCADOR, PREFIXO_TEMP, configurar_saida_utf8, esta_dentro, im
 def limpar(pasta: Path) -> dict:
     pasta = pasta.resolve()
     if not pasta.name.startswith(PREFIXO_TEMP) or not esta_dentro(pasta, Path(tempfile.gettempdir())):
-        return {"apagada": False, "motivo": "A pasta não é uma pasta temporária da skill (acv-* na pasta temporária)."}
+        return {"apagada": False, "motivo": "A pasta não é uma pasta temporária da skill (videle-* na pasta temporária)."}
     if not pasta.exists():
         return {"apagada": False, "motivo": "A pasta não existe (talvez já tenha sido apagada)."}
     if not (pasta / MARCADOR).exists():

@@ -9,8 +9,8 @@ O que faz:
   (tesseract-ocr/tessdata_fast, versão 4.1.0), por HTTPS.
 - Confere o SHA-256 de cada arquivo antes de gravar. Se não bater, nada é gravado.
 - Grava na pasta do usuário que a skill já usa:
-    Windows: %LOCALAPPDATA%\\aprender-com-video\\tessdata
-    macOS e Linux: ~/.local/share/aprender-com-video/tessdata
+    Windows: %LOCALAPPDATA%\\videle\\tessdata
+    macOS e Linux: ~/.local/share/videle/tessdata
 - Não mexe na instalação do Tesseract nem no sistema.
 
 Este script fica fora de scripts/ de propósito: os scripts de uso diário da skill
@@ -42,7 +42,7 @@ TAMANHO_MAXIMO = 50 * 1024 * 1024
 
 
 def baixar(nome: str) -> bytes:
-    req = urllib.request.Request(BASE + nome, headers={"User-Agent": "aprender-com-video"})
+    req = urllib.request.Request(BASE + nome, headers={"User-Agent": "videle"})
     with urllib.request.urlopen(req, timeout=120) as r:  # noqa: S310 - endereço fixo, HTTPS
         dados = r.read(TAMANHO_MAXIMO + 1)
     if len(dados) > TAMANHO_MAXIMO:

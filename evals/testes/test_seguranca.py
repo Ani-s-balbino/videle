@@ -1,4 +1,4 @@
-"""Testes de segurança, privacidade e integridade da skill aprender-com-video.
+"""Testes de segurança, privacidade e integridade da skill videle.
 
 Uso (na raiz do repositório):
   python -m unittest discover -s evals/testes -v
@@ -68,7 +68,7 @@ class TestEscopoDeAcesso(unittest.TestCase):
         self.assertEqual(r["tipo"], "desconhecido")
 
     def test_processar_recusa_streaming_sem_criar_midia(self):
-        with tempfile.TemporaryDirectory(prefix="acv-") as d:
+        with tempfile.TemporaryDirectory(prefix="videle-") as d:
             p = rodar(str(SCRIPTS / "processar.py"), "https://www.netflix.com/watch/1",
                       "--modo", "entretenimento", "--trabalho", d)
             self.assertEqual(p.returncode, 3, p.stderr)
@@ -168,7 +168,7 @@ class TestBiblioteca(unittest.TestCase):
         self.tmp.cleanup()
 
     def com_raiz(self, caminho):
-        return mock.patch.dict(os.environ, {"APRENDER_COM_VIDEO_BIBLIOTECA": str(caminho)})
+        return mock.patch.dict(os.environ, {"VIDELE_BIBLIOTECA": str(caminho)})
 
     def test_recusa_dentro_da_pasta_da_skill(self):
         with self.com_raiz(RAIZ / "biblioteca-indevida"):
@@ -205,7 +205,7 @@ class TestBiblioteca(unittest.TestCase):
                 self.preparar(categoria="../Educacao")
 
     def test_midia_nao_copiada_por_padrao(self):
-        trabalho = self.base / "acv-x"
+        trabalho = self.base / "videle-x"
         (trabalho / "fontes").mkdir(parents=True)
         (trabalho / "midia.mp4").write_bytes(b"x")
         (trabalho / "transcricao-bruta.md").write_text("t", encoding="utf-8")
@@ -238,7 +238,7 @@ class TestLimpeza(unittest.TestCase):
         # Simula uma pasta temporária do sistema em outro lugar, para que o teste não
         # dependa de onde o repositório foi clonado.
         falso_temp = Path(tempfile.mkdtemp(prefix="temp-falso-"))
-        alvo = RAIZ / "acv-nao-apagar"
+        alvo = RAIZ / "videle-nao-apagar"
         self.addCleanup(lambda: falso_temp.rmdir())
         patcher = mock.patch("tempfile.gettempdir", return_value=str(falso_temp))
         patcher.start()
@@ -253,7 +253,7 @@ class TestLimpeza(unittest.TestCase):
             alvo.rmdir()
 
     def test_recusa_sem_marcador_e_aceita_com_marcador(self):
-        d = Path(tempfile.mkdtemp(prefix="acv-"))
+        d = Path(tempfile.mkdtemp(prefix="videle-"))
         self.assertFalse(limpar.limpar(d)["apagada"])
         (d / comum.MARCADOR).write_text("x", encoding="utf-8")
         self.assertTrue(limpar.limpar(d)["apagada"])
