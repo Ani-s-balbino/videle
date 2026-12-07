@@ -1,0 +1,10 @@
+# Dependências Python da skill aprender-com-video.
+# Versões com que a skill foi testada (dezembro de 2026). Versões mais novas
+# devem funcionar; o yt-dlp, em especial, precisa ser atualizado com frequência
+# porque as plataformas mudam.
+# Programas externos (instalados à parte, ver docs/INSTALACAO.md): ffmpeg/ffprobe e,
+# opcionalmente, Tesseract OCR.
+yt-dlp[default]>=2026.12.06   # inclui o yt-dlp-ejs, que resolve o desafio JavaScript do YouTube
+faster-whisper==1.2.1
+Pillow==13.0.0
+numpy==2.5.5
